@@ -3,33 +3,234 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Name and schoolid</title>
+    <title>Bisrat Yosef | JavaScript Lab Index</title>
     <style>
-        .line.stack {
+        :root {
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-hover: #273549;
+            --border: #334155;
+            --text: #e2e8f0;
+            --muted: #94a3b8;
+            --accent: #38bdf8;
+            --font: system-ui, -apple-system, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--font);
+            line-height: 1.5;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 48px 24px 64px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 48px;
+        }
+
+        header h1 {
+            margin: 0 0 8px;
+            font-size: 2.25rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .student-id {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 4px 14px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: var(--muted);
+            font-size: 0.9rem;
+            letter-spacing: 0.04em;
+        }
+
+        .subtitle {
+            margin: 12px 0 0;
+            color: var(--muted);
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
             display: flex;
             flex-direction: column;
-            align-items: self-start;
+            gap: 12px;
+            padding: 22px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            color: inherit;
+            text-decoration: none;
+            transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+        }
 
+        .card:hover,
+        .card:focus-visible {
+            transform: translateY(-4px);
+            background: var(--surface-hover);
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+            outline: none;
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .lab-number {
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+        .badge {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+        }
+
+        .badge-dom { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; }
+        .badge-math { background: rgba(167, 139, 250, 0.15); color: #c4b5fd; }
+        .badge-logic { background: rgba(52, 211, 153, 0.15); color: #6ee7b7; }
+        .badge-utility { background: rgba(251, 191, 36, 0.15); color: #fcd34d; }
+        .badge-data { background: rgba(244, 114, 182, 0.15); color: #f9a8d4; }
+
+        .card h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .card p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        footer {
+            margin-top: 56px;
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 520px) {
+            header h1 {
+                font-size: 1.75rem;
+            }
+
+            .container {
+                padding: 32px 16px 48px;
+            }
         }
     </style>
 </head>
 <body>
-    <div style ="text-align: center;">
-    <h1>Bisrat Yosef </h1>
-    <h2>School ID: RDCS-096-24B</h2>
-    
-    </div>
-    <div class = "line stack">
-        <a href="https://bisrat-joseph.github.io/Javascript-Lab/counter.html">1.Click counter </a>
-        <a href="https://bisrat-joseph.github.io/Javascript-Lab/Multiples.html">2.Multiples</a>
-        <a href="https://bisrat-joseph.github.io/Javascript-Lab/name-form.html">3.Name-form </a>
-        <a href="https://bisrat-joseph.github.io/Javascript-Lab/link-href.html">4.Link-href </a>
-        <a href="https://bisrat-joseph.github.io/Javascript-Lab/calculator.html">5.Calculator </a>
-        <a href="https://bisrat-joseph.github.io/Javascript-Lab/grade.html">6.Grade </a>
-        <a href="https://bisrat-joseph.github.io/Javascript-Lab/Triangle.html">7.Triangle</a>
-        <a href="https://bisrat-joseph.github.io/Javascript-Lab/print.html">8.Print</a>
-        <a href="https://bisrat-joseph.github.io/Javascript-Lab/day-time.html">9.Day-time</a>
-        <a href="https://bisrat-joseph.github.io/Javascript-Lab/array.html">10.Array</a>
-    </div>
+    <main class="container">
+        <header>
+            <h1>Bisrat Yosef</h1>
+            <span class="student-id">School ID: RDCS-096-24B</span>
+            <p class="subtitle">JavaScript Lab Index: 10 hands-on exercises hosted on GitHub Pages</p>
+        </header>
+
+        <section class="grid">
+            <a class="card" href="https://bisrat-joseph.github.io/Javascript-Lab/counter.html">
+                <div class="card-top"><span class="lab-number">01</span><span class="badge badge-dom">DOM</span></div>
+                <h2>Click Counter</h2>
+                <p>Increase a running count each time the button is clicked.</p>
+            </a>
+
+            <a class="card" href="https://bisrat-joseph.github.io/Javascript-Lab/Multiples.html">
+                <div class="card-top"><span class="lab-number">02</span><span class="badge badge-math">Math</span></div>
+                <h2>Multiples of 3 or 5</h2>
+                <p>Compute the sum of all multiples of 3 or 5 below 1000.</p>
+            </a>
+
+            <a class="card" href="https://bisrat-joseph.github.io/Javascript-Lab/name-form.html">
+                <div class="card-top"><span class="lab-number">03</span><span class="badge badge-dom">DOM</span></div>
+                <h2>Name Form</h2>
+                <p>Read first and last name fields from a form and handle submission.</p>
+            </a>
+
+            <a class="card" href="https://bisrat-joseph.github.io/Javascript-Lab/link-href.html">
+                <div class="card-top"><span class="lab-number">04</span><span class="badge badge-dom">DOM</span></div>
+                <h2>Link Href Reader</h2>
+                <p>Read and display the href attribute of a link on the page.</p>
+            </a>
+
+            <a class="card" href="https://bisrat-joseph.github.io/Javascript-Lab/calculator.html">
+                <div class="card-top"><span class="lab-number">05</span><span class="badge badge-math">Math</span></div>
+                <h2>Interactive Calculator</h2>
+                <p>A working four-function calculator with a button keypad.</p>
+            </a>
+
+            <a class="card" href="https://bisrat-joseph.github.io/Javascript-Lab/grade.html">
+                <div class="card-top"><span class="lab-number">06</span><span class="badge badge-logic">Logic</span></div>
+                <h2>Student Grade Evaluation</h2>
+                <p>Enter a name and mark to receive the corresponding grade.</p>
+            </a>
+
+            <a class="card" href="https://bisrat-joseph.github.io/Javascript-Lab/Triangle.html">
+                <div class="card-top"><span class="lab-number">07</span><span class="badge badge-logic">Logic</span></div>
+                <h2>Star Pattern Generator</h2>
+                <p>Draw a star triangle with the number of rows you choose.</p>
+            </a>
+
+            <a class="card" href="https://bisrat-joseph.github.io/Javascript-Lab/print.html">
+                <div class="card-top"><span class="lab-number">08</span><span class="badge badge-utility">Utility</span></div>
+                <h2>Window Print Utility</h2>
+                <p>Open the browser print dialog for the page content.</p>
+            </a>
+
+            <a class="card" href="https://bisrat-joseph.github.io/Javascript-Lab/day-time.html">
+                <div class="card-top"><span class="lab-number">09</span><span class="badge badge-utility">Utility</span></div>
+                <h2>Current Date and Time</h2>
+                <p>Display the current date and time using the JavaScript Date object.</p>
+            </a>
+
+            <a class="card" href="https://bisrat-joseph.github.io/Javascript-Lab/array.html">
+                <div class="card-top"><span class="lab-number">10</span><span class="badge badge-data">Data</span></div>
+                <h2>Dynamic Array Manager</h2>
+                <p>Add items to an array and display the full list on demand.</p>
+            </a>
+        </section>
+
+        <footer>
+            <p>Repository: <a href="https://github.com/Bisrat-joseph/Javascript-Lab">Bisrat-joseph/Javascript-Lab</a></p>
+        </footer>
+    </main>
 </body>
 </html>
