@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 32px;
+        }
+        .grade-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        label {
+            font-size: 16px;
+            color: #111827;
+        }
+        input {
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 1px solid #9ca3af;
+            border-radius: 8px;
+        }
+        #studentName {
+            width: 120px;
+        }
+        #studentMark {
+            width: 70px;
+        }
+        button {
+            padding: 10px 18px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #0b1320;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        #output {
+            display: none;
+            padding: 10px 16px;
+            background-color: #fef9c3;
+            color: #111827;
+            font-size: 17px;
+            font-weight: bold;
+            border-radius: 8px;
+        }
+    </style>
+</head>
+<body>
+    <div class="grade-row">
+        <label for="studentName">Name:</label>
+        <input type="text" id="studentName">
+
+        <label for="studentMark">Mark:</label>
+        <input type="number" id="studentMark">
+
+        <button onclick="calculateGrade()">Get grade</button>
+
+        <span id="output"></span>
+    </div>
+
+    <script>
+        function calculateGrade() {
+            const name = document.getElementById("studentName").value.trim() || "Student";
+            const markText = document.getElementById("studentMark").value.trim();
+            const output = document.getElementById("output");
+
+            output.style.display = "inline-block";
+
+            if (markText === "") {
+                output.textContent = "Please enter a mark between 0 and 100.";
+                return;
+            }
+
+            const mark = Number(markText);
+
+            if (Number.isNaN(mark) || mark < 0 || mark > 100) {
+                output.textContent = "Mark must be between 0 and 100.";
+                return;
+            }
+
+            let grade;
+            if (mark >= 90) {
+                grade = "A";
+            } else if (mark >= 80) {
+                grade = "B";
+            } else if (mark >= 70) {
+                grade = "C";
+            } else if (mark >= 60) {
+                grade = "D";
+            } else {
+                grade = "F";
+            }
+
+            output.textContent = `${name}: ${mark} → ${grade}`;
+        }
+    </script>
+</body>
+</html>

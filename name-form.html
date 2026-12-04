@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Name Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 32px;
+        }
+        .form-row {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        label {
+            font-size: 16px;
+            color: #111827;
+        }
+        input[type="text"] {
+            padding: 8px 12px;
+            font-size: 16px;
+            border: 1px solid #9ca3af;
+            border-radius: 8px;
+            width: 150px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            font-weight: bold;
+            background-color: #0b1320;
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+        #greeting {
+            display: none;
+            margin-top: 16px;
+            padding: 10px 16px;
+            background-color: #fef9c3;
+            color: #111827;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 8px;
+            width: fit-content;
+        }
+    </style>
+</head>
+<body>
+    <form class="form-row" onsubmit="showGreeting(event)">
+        <label for="firstName">First name:</label>
+        <input type="text" id="firstName" required>
+
+        <label for="lastName">Last name:</label>
+        <input type="text" id="lastName" required>
+
+        <button type="submit">Submit</button>
+    </form>
+
+    <p id="greeting"></p>
+
+    <script>
+        function showGreeting(event) {
+            event.preventDefault();
+            const first = document.getElementById("firstName").value.trim();
+            const last = document.getElementById("lastName").value.trim();
+            const greetingEl = document.getElementById("greeting");
+
+            greetingEl.textContent = `Hello, ${first} ${last}`;
+            greetingEl.style.display = "block";
+        }
+    </script>
+</body>
+</html>

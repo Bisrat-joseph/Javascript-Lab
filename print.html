@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Print the Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        button {
+            padding: 8px 14px;
+            background-color: #0b1320;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        @media print {
+            button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+   <h1>Weekly Study & Project Notes</h1>
+<p><strong>Date:</strong> December 4, 2026</p>
+<p>
+  This is sample printable text for testing your print button. When you click
+  <strong>Print this page</strong>, your browser will open the print preview so you
+  can send this content to a printer or save it as a PDF.
+</p>
+<ul>
+  <li>Review DOM events and form handling in JavaScript</li>
+  <li>Test page layout in print preview</li>
+  <li>Push completed practice files to GitHub</li>
+</ul>
+    <button onclick="printPage()">Print this page</button>
+
+    <script>
+        function printPage() {
+            window.print();
+        }
+    </script>
+
+</body>
+</html>

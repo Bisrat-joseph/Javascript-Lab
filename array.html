@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add to an Array</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        input {
+            padding: 6px 10px;
+            font-size: 16px;
+            width: 110px;
+        }
+        button {
+            padding: 7px 14px;
+            font-size: 15px;
+            font-weight: bold;
+            background-color: #0b1320;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        pre {
+            font-size: 16px;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body>
+
+    <input type="text" id="valueInput">
+    <button onclick="addItem()">Add</button>
+    <button onclick="displayItems()">Display</button>
+
+    <pre id="output"></pre>
+
+    <script>
+        let items = [];
+
+        function addItem() {
+            let input = document.getElementById("valueInput");
+            let val = input.value.trim();
+
+            if (val !== "") {
+                items.push(val);
+                input.value = "";
+            }
+        }
+
+        function displayItems() {
+            let text = "";
+
+            for (let i = 0; i < items.length; i++) {
+                text += "Element " + i + " = " + items[i] + "\n";
+            }
+
+            document.getElementById("output").textContent = text;
+        }
+    </script>
+
+</body>
+</html>

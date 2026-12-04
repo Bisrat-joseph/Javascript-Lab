@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Click Counter</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 32px;
+        }
+        .counter-row {
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+        button {
+            padding: 12px 22px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 10px;
+            cursor: pointer;
+            background-color: #0b1320;
+            border: none;
+            color: #ffffff;
+        }
+        #count {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 14px;
+            margin: 0;
+            color: #111827;
+            font-weight: 700;
+        }
+        .count-step {
+            line-height: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="counter-row">
+        <button onclick="increment()">Click me</button>
+        <p id="count"></p>
+    </div>
+
+    <script>
+        let count = 0;
+        function increment() {
+            count++;
+            const container = document.getElementById("count");
+            const item = document.createElement("span");
+            item.className = "count-step";
+            item.textContent = count;
+            item.style.fontSize = (14 + count * 3) + "px";
+            container.appendChild(item);
+        }
+    </script>
+</body>
+</html>
