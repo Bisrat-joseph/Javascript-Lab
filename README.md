@@ -39,45 +39,6 @@ The landing page `index.html` links to all ten labs.
 
 No frameworks, build tools, or package managers are required.
 
-## Setup and Local Execution
-
-### Prerequisites
-
-- Git
-- A modern web browser (Chrome, Firefox, Edge, or Safari)
-
-### Steps
-
-1. Clone the repository:
-
-   ```bash
-   git clone https://github.com/Bisrat-joseph/Javascript-Lab.git
-   cd Javascript-Lab
-   ```
-
-2. Open the landing page directly in a browser:
-
-   ```bash
-   # macOS
-   open index.html
-
-   # Linux
-   xdg-open index.html
-
-   # Windows
-   start index.html
-   ```
-
-   Alternatively, open any lab file such as `counter.html` directly.
-
-3. Optionally, serve the folder with a local static server:
-
-   ```bash
-   python -m http.server 8000
-   ```
-
-   Then visit http://localhost:8000/.
-
 ## Project Structure
 
 ```
